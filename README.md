@@ -6,6 +6,11 @@ Upload your resume, answer a few questions, and Claude sets up your whole job se
 
 *Click the picture to watch the setup. It shows a real run with a made-up person.*
 
+
+https://github.com/user-attachments/assets/eac0eace-983a-46fb-8b9a-e7c14ae4dd3d
+
+
+
 ## Get it
 
 Before you start: in Claude, turn on code execution and file creation under **Settings > Capabilities**. In the Claude desktop app, make a folder called `Job Search` on your computer.
