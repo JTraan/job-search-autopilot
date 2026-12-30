@@ -1,0 +1,12 @@
+{
+  "name": "jtraan-job-search",
+  "owner": { "name": "JTraan", "url": "https://github.com/JTraan" },
+  "metadata": { "description": "Job Search Autopilot, a Claude job search skill" },
+  "plugins": [
+    {
+      "name": "job-search-autopilot",
+      "source": "./",
+      "description": "Sets up your whole job search in Claude: a short interview, automatic searches on your schedule, a job tracker, and a custom resume for every role. You press submit."
+    }
+  ]
+}

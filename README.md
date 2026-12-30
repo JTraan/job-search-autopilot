@@ -4,13 +4,29 @@ Upload your resume, answer a few questions, and Claude sets up your whole job se
 
 ## Get it
 
-1. Download [job-search-autopilot.zip](../../raw/main/job-search-autopilot.zip). Don't unzip it.
-2. In Claude, turn on code execution and file creation under **Settings > Capabilities**.
-3. Open **Plugins**, choose **Add**, and upload the zip. If your sidebar shows **Customize** instead, go to **Skills**, then **Upload a skill**.
-4. Make a folder called `Job Search` on your computer and connect it to your chat in the Claude desktop app.
-5. Start a new chat and say: *Set up my job search for me. Here's my resume. Ask me whatever you need to know.*
+Before you start: in Claude, turn on code execution and file creation under **Settings > Capabilities**. In the Claude desktop app, make a folder called `Job Search` on your computer.
 
-Claude's own guide to skills: https://support.claude.com/en/articles/12512180-using-skills-in-claude
+### The easy way: paste the link
+
+1. In the Claude desktop app, open **Plugins** (it may be under **Customize**).
+2. Choose **Add**, then **Add marketplace**, then **Add from a repository**.
+3. Paste `https://github.com/JTraan/job-search-autopilot` and add it.
+4. Find **job-search-autopilot** in the list and click **Install**.
+5. Connect your `Job Search` folder to a new chat, attach your resume, and say: *Set up my job search for me. Here's my resume. Ask me whatever you need to know.*
+
+### Or let Claude walk you through it
+
+Connect your `Job Search` folder to a new chat, attach your resume, and paste this:
+
+> Read https://github.com/JTraan/job-search-autopilot and use it to set up my job search. Follow the "Setting this up from a pasted link" part of that page. Here's my resume. Ask me whatever you need to know.
+
+### Or upload the zip
+
+1. Download [job-search-autopilot.zip](../../raw/main/job-search-autopilot.zip). Don't unzip it.
+2. Open **Plugins**, choose **Add**, and upload the zip. If your sidebar shows **Customize** instead, go to **Skills**, then **Upload a skill**.
+3. Start a new chat and say: *Set up my job search for me. Here's my resume. Ask me whatever you need to know.*
+
+Claude's own guides: [skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) and [plugins](https://claude.com/docs/cowork/guide/plugins).
 
 The skill works on the free plan. Automatic searches use Claude's scheduled tasks, which need a paid plan. If your files are in a folder on your computer, it has to be awake with the Claude app open when a search runs.
 
@@ -32,3 +48,12 @@ The skill works on the free plan. Automatic searches use Claude's scheduled task
 ## Please read
 
 Nobody can promise you an interview, and this doesn't. Check every resume and form before you send it. Some job sites, LinkedIn among them, don't allow bots or automated tools on their pages, so use the company's own application page. Your folder holds personal details, so don't share it. Not affiliated with Anthropic, LinkedIn or any job site.
+
+## Setting this up from a pasted link
+
+These steps are for Claude, when someone has pasted this page and asked for help setting up. They're written out so the person can read them too.
+
+1. If the skill is already installed, use it and skip the rest.
+2. Get the skill's files into a folder called `skill` inside the person's connected `Job Search` folder. If your shell can reach GitHub, run `git clone --depth 1 https://github.com/JTraan/job-search-autopilot` and copy `skills/job-search-autopilot` from it. If it can't, ask the person to download [the zip](https://github.com/JTraan/job-search-autopilot/raw/main/job-search-autopilot.zip) and unzip it into their folder. Don't retype the two scripts from a web page.
+3. Read [SKILL.md](https://github.com/JTraan/job-search-autopilot/blob/main/skills/job-search-autopilot/SKILL.md) and follow its Setup, starting with the interview. Its reference files are in the `references` folder next to it.
+4. When you make a schedule, tell the scheduled task to read `skill/SKILL.md` in that folder, because the skill isn't installed in their account. Or suggest "The easy way" above, which installs it for good.

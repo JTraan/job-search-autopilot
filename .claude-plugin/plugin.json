@@ -1,0 +1,7 @@
+{
+  "name": "job-search-autopilot",
+  "description": "Sets up your whole job search in Claude: a short interview, automatic searches on your schedule, a job tracker, and a custom resume for every role. You press submit.",
+  "version": "1.0.0",
+  "author": { "name": "JTraan", "url": "https://github.com/JTraan" },
+  "homepage": "https://github.com/JTraan/job-search-autopilot"
+}
