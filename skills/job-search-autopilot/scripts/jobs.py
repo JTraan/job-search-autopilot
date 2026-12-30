@@ -267,7 +267,7 @@ def read_jobs(path):
 
 def safe(v):
     """Text from the web must never turn into a spreadsheet formula."""
-    return "'" + v if isinstance(v, str) and v[:1] in "=+-@" else v
+    return "'" + v if isinstance(v, str) and v and v[0] in "=+-@" else v
 
 
 def waiting():
@@ -314,6 +314,8 @@ def cmd_add(a):
         with open(WAITING, "w", encoding="utf-8") as f:
             json.dump(fresh, f, indent=2)
         print(f"The tracker is open in another app. {len(fresh)} jobs are saved in {WAITING} and go in next time.")
+    if os.path.basename(a.file) == "found.json" and os.path.abspath(a.file) != os.path.abspath(WAITING):
+        os.remove(a.file)  # its jobs are in the tracker now, or waiting to go in
 
 
 def cmd_ran(a):
@@ -378,11 +380,17 @@ def cmd_init(a):
     zones = available_timezones()  # empty on some Windows setups, where the computer's own clock is used
     if zones and a.tz not in zones:
         die("I don't know that time zone. Use a name like America/New_York.")
-    for d in ("batches", "resumes"):
+    for d in ("batches", "resumes", "tools"):
         os.makedirs(d, exist_ok=True)
+    here = os.path.dirname(os.path.abspath(__file__))  # started from the skill's own folder: keep a copy with their files
+    for n in ("jobs.py", "resume.py"):
+        src, to = os.path.join(here, n), os.path.join("tools", n)
+        if os.path.exists(src) and os.path.abspath(src) != os.path.abspath(to):
+            with open(src, "rb") as f, open(to, "wb") as g:
+                g.write(f.read())
     make_tracker()
     save_settings({"every": a.every, "rule": rule, "time": a.time, "tz": a.tz, "batch": a.batch, "last_run": None})
-    print("Ready: settings.json, Job Tracker.xlsx, batches, resumes.")
+    print("Ready: settings.json, Job Tracker.xlsx, batches, resumes, tools.")
 
 
 def main():

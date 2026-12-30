@@ -73,9 +73,9 @@ Write it in six lines or fewer: titles, place, pay floor, deal breakers, how oft
 1. Make sure you can write to a folder that will still be there next time. Read `references/where-it-lives.md` and pick the first option that works for them.
 2. Create the files in `references/setup-files.md`: `profile.md`, `answers.md` and `master_resume.md`.
 3. Show them `master_resume.md` and ask them to correct anything that is wrong. Every later resume is built from it, so do not go on until they say it's right.
-4. Copy this skill's `scripts` folder into their folder as `tools`, then run:
-   `python tools/jobs.py init --every "every 2 days" --time 07:00 --tz America/Los_Angeles --batch 8`
-   using their answers. That makes `settings.json` and `Job Tracker.xlsx`. The accepted wordings are in `references/schedule.md`.
+4. From inside their folder, run the copy of `jobs.py` that is in this skill's own `scripts` folder:
+   `python "SKILL FOLDER/scripts/jobs.py" init --every "every 2 days" --time 07:00 --tz America/Los_Angeles --batch 8`
+   using their answers. That makes `settings.json` and `Job Tracker.xlsx`, and puts both scripts in `tools`, so there is nothing to copy by hand. From then on use `python tools/jobs.py`. If their app asks for permission, tell them in one line what the step does, so they know what they're allowing. If it says `openpyxl` or `docx` is missing, install `openpyxl` and `python-docx` with pip. The accepted wordings are in `references/schedule.md`.
 5. Do the first search now, while they watch, following `references/search-run.md`. Ask what they think of the list, and write what they tell you into the "What I've learned" part of `profile.md`.
 6. Only when they like the list, set up the schedule with `references/schedule.md`.
 

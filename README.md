@@ -2,6 +2,10 @@
 
 Upload your resume, answer a few questions, and Claude sets up your whole job search. It looks for new jobs on your schedule and builds a **custom resume for every role**, so a recruiter can see the match in the first few seconds. You pick the jobs, and you press submit.
 
+[![Watch the setup video, 2 minutes 45 seconds](docs/how-to.jpg)](docs/how-to.mp4)
+
+*Click the picture to watch the setup. It shows a real run with a made-up person.*
+
 ## Get it
 
 Before you start: in Claude, turn on code execution and file creation under **Settings > Capabilities**. In the Claude desktop app, make a folder called `Job Search` on your computer.
@@ -11,8 +15,10 @@ Before you start: in Claude, turn on code execution and file creation under **Se
 1. In the Claude desktop app, open **Plugins** (it may be under **Customize**).
 2. Choose **Add**, then **Add marketplace**, then **Add from a repository**.
 3. Paste `https://github.com/JTraan/job-search-autopilot` and add it.
-4. Find **job-search-autopilot** in the list and click **Install**.
+4. Find **job-search-autopilot** in the list and click **Install** (or **Add**).
 5. Connect your `Job Search` folder to a new chat, attach your resume, and say: *Set up my job search for me. Here's my resume. Ask me whatever you need to know.*
+
+Claude may ask before it runs a step or installs a small helper. Read what it says, and allow it if it looks right.
 
 ### Or let Claude walk you through it
 
@@ -54,6 +60,6 @@ Nobody can promise you an interview, and this doesn't. Check every resume and fo
 These steps are for Claude, when someone has pasted this page and asked for help setting up. They're written out so the person can read them too.
 
 1. If the skill is already installed, use it and skip the rest.
-2. Get the skill's files into a folder called `skill` inside the person's connected `Job Search` folder. If your shell can reach GitHub, run `git clone --depth 1 https://github.com/JTraan/job-search-autopilot` and copy `skills/job-search-autopilot` from it. If it can't, ask the person to download [the zip](https://github.com/JTraan/job-search-autopilot/raw/main/job-search-autopilot.zip) and unzip it into their folder. Don't retype the two scripts from a web page.
-3. Read [SKILL.md](https://github.com/JTraan/job-search-autopilot/blob/main/skills/job-search-autopilot/SKILL.md) and follow its Setup, starting with the interview. Its reference files are in the `references` folder next to it.
-4. When you make a schedule, tell the scheduled task to read `skill/SKILL.md` in that folder, because the skill isn't installed in their account. Or suggest "The easy way" above, which installs it for good.
+2. Get the skill's files into the person's connected `Job Search` folder. From inside that folder, run `git clone --depth 1 https://github.com/JTraan/job-search-autopilot skill` and use the files where they land. There is nothing to copy. If you can't run that, ask the person to download [the zip](https://github.com/JTraan/job-search-autopilot/raw/main/job-search-autopilot.zip) and unzip it into their folder. Don't retype the two scripts from a web page.
+3. Read `skill/skills/job-search-autopilot/SKILL.md` (or `job-search-autopilot/SKILL.md` from the zip) and follow its Setup, starting with the interview. You can [read it here](https://github.com/JTraan/job-search-autopilot/blob/main/skills/job-search-autopilot/SKILL.md) first.
+4. When you make a schedule, tell the scheduled task to read that same `SKILL.md` in the folder, because the skill isn't installed in their account. Or suggest "The easy way" above, which installs it for good.
