@@ -4,7 +4,10 @@ Upload your resume, answer a few questions, and Claude sets up your whole job se
 
 *Press play to watch the setup. It shows a real run with a made-up person.*
 
-https://github.com/user-attachments/assets/eac0eace-983a-46fb-8b9a-e7c14ae4dd3d
+
+https://github.com/user-attachments/assets/3e9fc48d-06fa-4803-b283-2d27345305cb
+
+
 
 ## Get it
 
