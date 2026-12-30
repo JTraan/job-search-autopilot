@@ -2,14 +2,9 @@
 
 Upload your resume, answer a few questions, and Claude sets up your whole job search. It looks for new jobs on your schedule and builds a **custom resume for every role**, so a recruiter can see the match in the first few seconds. You pick the jobs, and you press submit.
 
-[![Watch the setup video, 2 minutes 45 seconds](docs/how-to.jpg)](docs/how-to.mp4)
-
-*Click the picture to watch the setup. It shows a real run with a made-up person.*
-
+*Press play to watch the setup. It shows a real run with a made-up person.*
 
 https://github.com/user-attachments/assets/eac0eace-983a-46fb-8b9a-e7c14ae4dd3d
-
-
 
 ## Get it
 
